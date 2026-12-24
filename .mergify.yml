@@ -8,3 +8,10 @@ queue_rules:
       - label = db184-entry
     merge_conditions:
       - check-success = db184-gate
+  - name: db184second
+    batch_size: 2
+    queue_conditions:
+      - base = main
+      - check-success = db184-secondchk
+    merge_conditions:
+      - check-success = db184-gate
