@@ -1,0 +1,10 @@
+merge_queue:
+  max_parallel_checks: 2
+queue_rules:
+  - name: db184lane
+    batch_size: 2
+    queue_conditions:
+      - base = main
+      - label = db184-entry
+    merge_conditions:
+      - check-success = db184-gate
